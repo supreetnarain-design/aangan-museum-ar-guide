@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aangan museum guide</title>
+<meta name="claude:search" content="Aangan is a clickable prototype of an augmented reality museum guide shared by children, adults and seniors on one phone. A visitor sets up a group, finds an exhibit in a 3D gallery, turns the object, reads it in Play, Story or Easy form and solves a clue together. A side panel runs usability tests with timers. Also called an AR museum app, audio guide or UI/UX project prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="phone" aria-label="Aangan app">
+  <video id="cam" playsinline muted hidden></video>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="spots"></div>
+  <div id="ui"></div>
+  <div id="over"></div>
+  <p id="live" class="sr" aria-live="polite"></p>
+</main>
+
+<aside id="side" aria-label="Prototype tools">
+  <button id="sideclose" class="ghost">Back to the app</button>
+  <header>
+    <h1>Aangan</h1>
+    <p>One phone, three ways into the same object, so a child, a parent and a grandparent can stand at one museum case and talk to each other.</p>
+    <p class="small">Named after the shared courtyard of an Indian home. Clickable prototype for Problem 59, Multi-Age Museum AR Guide. Supreet N, 1EP24CS155.</p>
+  </header>
+  <section>
+    <h2>Jump to a screen</h2>
+    <div class="chips" id="jump"></div>
+  </section>
+  <section>
+    <h2>Show an edge state</h2>
+    <div class="chips" id="states"></div>
+  </section>
+  <section id="kit">
+    <h2>Run a usability test</h2>
+    <p class="small">Hand the phone over, read the task aloud, press Start. The timer stops by itself when the task is done.</p>
+    <div class="row">
+      <label>Participant<input id="k-name" value="P1" maxlength="20" autocomplete="off"></label>
+      <label>Age group<select id="k-age"><option>Child</option><option selected>Adult</option><option>Senior</option></select></label>
+    </div>
+    <label>Task<select id="k-task"></select></label>
+    <p id="k-read"></p>
+    <div class="row"><button id="k-go" class="main">Start</button><button id="k-fail" class="ghost" disabled>Gave up</button><output id="k-time">0.0 s</output></div>
+    <div id="k-after" hidden>
+      <label>How easy was it? 1 is very hard, 5 is very easy<select id="k-ease"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+      <label>Issues you observed<input id="k-note" placeholder="For example, missed the Easy tab" autocomplete="off"></label>
+      <button id="k-save" class="main">Save result</button>
+    </div>
+    <div class="scroll"><table id="k-table"><thead><tr><th>User<th>Task<th>Success<th>Time<th>Taps<th>Ease<th>Issues observed</tr></thead><tbody></tbody></table></div>
+    <div class="row"><button id="k-copy" class="ghost">Copy results</button><button id="k-clear" class="ghost">Clear results</button></div>
+    <p class="small" id="k-msg" role="status">Results stay in this browser only.</p>
+  </section>
+</aside>
+<script src="vendor/three.min.js"></script>
+<script src="js/content.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
