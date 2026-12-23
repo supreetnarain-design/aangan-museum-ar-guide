@@ -221,6 +221,10 @@ $('#k-save').onclick = () => { if (!pending) return; rows.push({ ...pending, u: 
 $('#k-copy').onclick = async () => { const txt = ['User\tAge group\tTask\tSuccess (Y/N)\tTime (s)\tTaps\tEase (1-5)\tIssues observed', ...rows.map(r => [r.u, r.g, r.t, r.ok ? 'Y' : 'N', r.s, r.taps, r.ease, r.note].join('\t'))].join('\n'); try { await navigator.clipboard.writeText(txt); $('#k-msg').textContent = 'Copied. Paste into Word, Docs or Excel.'; } catch { $('#k-msg').textContent = 'This browser blocked copying. Select the table and copy it by hand.'; } };
 let armed = false; $('#k-clear').onclick = () => { if (!rows.length) return; if (!armed) { armed = true; $('#k-clear').textContent = 'Press again to clear'; setTimeout(() => { armed = false; $('#k-clear').textContent = 'Clear results'; }, 4000); return; } rows = []; keepRows(); showRows(); };
 
+/* desktop: keep the phone's true proportions and scale it to the window, so it never gets squashed */
+const fit = () => phone.style.setProperty('--fit', Math.max(.62, Math.min(1.05, (innerHeight - 30) / 800, innerWidth < 900 ? .92 : 2)).toFixed(3));
+addEventListener('resize', fit); fit();
+
 /* ---------- start ---------- */
 const start = async d => {
   if (d && d.S) S = Object.assign(fresh(), d.S, { camera: false });
